@@ -5,6 +5,7 @@
   let currentUtterance = null;
   let currentSentenceIndex = 0;
   let isPlaying = false;
+  let isPaused = false;
   let sentences = [];
   const rate = 1;
 
@@ -145,8 +146,25 @@
     document.addEventListener('dblclick', (e) => {
       if (e.target.id === 'playBtn') {
         handlePlayAction();
+        return;
+      }
+      // 双击空白处：暂停/继续朗读
+      if (!e.target.closest('.sentence, a, button, select, input, textarea')) {
+        handleBlankDblClick();
       }
     });
+  }
+
+  // 双击空白处切换 暂停/继续
+  function handleBlankDblClick() {
+    if (!isPlaying) return;
+    if (speechSynthesis.paused) {
+      speechSynthesis.resume();
+      isPaused = false;
+    } else {
+      speechSynthesis.pause();
+      isPaused = true;
+    }
   }
 
   function bindSelectReadEvent() {
@@ -184,6 +202,7 @@
 
     speechSynthesis.cancel();
     isPlaying = false;
+    isPaused = false;
     removeReadingStyles(); // 仅清除 .current 高亮，不影响用户选中
     updateButtonStates();
     updateProgress();
@@ -228,6 +247,7 @@
     removeReadingStyles();
     currentSentenceIndex = 0;
     isPlaying = true;
+    isPaused = false;
     speakFromCurrentIndex();
     updateButtonStates();
   }
@@ -243,6 +263,7 @@
     speechSynthesis.cancel();
     currentSentenceIndex = index;
     isPlaying = true;
+    isPaused = false;
     removeReadingStyles();
     speakFromCurrentIndex();
     updateButtonStates();
