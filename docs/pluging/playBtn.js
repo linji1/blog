@@ -135,14 +135,14 @@
   function setupEventListeners() {
     sentences = Array.from(document.querySelectorAll('#postBody .sentence'));
     sentences.forEach((s, i) =>
-      s.addEventListener('click', (e) => {
+      s.addEventListener('dblclick', (e) => {
         if (!e.target.closest('a')) {
           handleClickSentence(i);
         }
       })
     );
 
-    document.addEventListener('click', (e) => {
+    document.addEventListener('dblclick', (e) => {
       if (e.target.id === 'playBtn') {
         handlePlayAction();
       }
